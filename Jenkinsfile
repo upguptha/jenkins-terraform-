@@ -15,6 +15,7 @@ pipeline {
   environment {
      TF_VAR_env = "${params.ENVIRONMENT}"
      TFVARS_FILE = "${params.ENVIRONMENT}.tfvars"
+     GOOGLE_APPLICATION_CREDENTIALS = credentials('gcp_key')
   }
   stages {
      stage ('init') {
@@ -32,14 +33,12 @@ pipeline {
                  error "Invalid environment selected: ${params.ENVIRONMENT}"
             }
     
-           withCredentials([file(credentialsId: 'gcp_key', variable: 'GOOGLE_CREDS')]) {
              sh """
                export GOOGLE_APPLICATION_CREDENTIALS=$GOOGLE_CREDS 
                terraform init -reconfigure \
                    -backend-config="bucket=${bucketName}" \
                    -backend-config="prefix=${params.ENVIRONMENT}"
               """
-             }
            }
         }
      }
