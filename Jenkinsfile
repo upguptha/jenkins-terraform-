@@ -33,8 +33,7 @@ pipeline {
                  error "Invalid environment selected: ${params.ENVIRONMENT}"
             }
     
-             sh """
- //              export GOOGLE_APPLICATION_CREDENTIALS=$GOOGLE_CREDS 
+             sh """ 
                terraform init -reconfigure \
                    -backend-config="bucket=${bucketName}" \
                    -backend-config="prefix=${params.ENVIRONMENT}"
