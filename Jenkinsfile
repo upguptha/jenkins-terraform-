@@ -34,7 +34,7 @@ pipeline {
             }
     
              sh """
-               export GOOGLE_APPLICATION_CREDENTIALS=$GOOGLE_CREDS 
+ //              export GOOGLE_APPLICATION_CREDENTIALS=$GOOGLE_CREDS 
                terraform init -reconfigure \
                    -backend-config="bucket=${bucketName}" \
                    -backend-config="prefix=${params.ENVIRONMENT}"
