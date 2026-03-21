@@ -32,7 +32,7 @@ pipeline {
                  error "Invalid environment selected: ${params.ENVIRONMENT}"
             }
     
-           withCredentials([file(credentialsId: 'gcp-key', variable: 'GOOGLE_CREDS')]) {
+           withCredentials([file(credentialsId: 'gcp_key', variable: 'GOOGLE_CREDS')]) {
              sh """
                export GOOGLE_APPLICATION_CREDENTIALS=$GOOGLE_CREDS 
                terraform init -reconfigure \
