@@ -8,7 +8,7 @@ pipeline {
     )
     choice(
         name: 'ACTION',
-        choices: "validate\nplan\napply\ndestroy",
+        choices: "init\nvalidate\nplan\napply\ndestroy",
         description: "choose terraform workflow"
     )
   }
